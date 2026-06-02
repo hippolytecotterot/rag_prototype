@@ -1,0 +1,33 @@
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# Variables d'environnement
+.env
+.env.*
+!.env.template
+
+# Vectorstore Chroma
+vectorstore/
+
+# Modèles téléchargés (HuggingFace cache)
+.cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
