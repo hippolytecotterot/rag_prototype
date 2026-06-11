@@ -23,6 +23,7 @@ vectorstore/
 
 # Modèles téléchargés (HuggingFace cache)
 .cache/
+models/
 
 # IDE
 .vscode/

@@ -23,6 +23,7 @@ load_dotenv()
 DOCX_DIR = Path("docx")
 VECTOR_STORE_PATH = "vectorstore"
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+LOCAL_MODEL_PATH = Path("models") / EMBEDDING_MODEL
 LLM_MODEL = "claude-sonnet-4-6"
 
 SYSTEM_PROMPT = """Tu es un assistant expert en intelligence artificielle et désinformation.
@@ -42,9 +43,15 @@ Extraits de documents pertinents :
 # ---------------------------------------------------------------------------
 
 def _get_embeddings() -> HuggingFaceEmbeddings:
+    if LOCAL_MODEL_PATH.exists():
+        model_name = str(LOCAL_MODEL_PATH)
+        extra_kwargs = {"local_files_only": True}
+    else:
+        model_name = EMBEDDING_MODEL
+        extra_kwargs = {}
     return HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL,
-        model_kwargs={"device": "cpu"},
+        model_name=model_name,
+        model_kwargs={"device": "cpu", **extra_kwargs},
         encode_kwargs={"normalize_embeddings": True},
     )
 
